@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#201b19"><meta name="description" content="Your private movie-rating library">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css"><title>The Screening Room</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="mark">▣</span><span>THE SCREENING ROOM</span></div><div class="topnote">YOUR PRIVATE COLLECTION</div></header>
+<main class="wrap">
+<section class="intro"><div><p class="eyebrow">A PERSONAL FILM JOURNAL</p><h1>Your movie library.</h1><p class="sub">One movie, two ratings, editable whenever you want.</p></div><button class="primary" id="addBtn">＋ Add a movie</button></section>
+<section class="stats" id="stats"></section>
+<section class="toolbar"><label class="search">⌕ <input id="search" placeholder="Search your collection"></label><select id="genre"><option value="">All genres</option></select><select id="sort"><option value="recent">Recently watched</option><option value="high">Highest rated</option><option value="low">Lowest rated</option><option value="title">Title A–Z</option></select></section>
+<section id="library" class="library"></section>
+<footer><button class="quiet" id="exportBtn">Export backup</button><label class="quiet upload">Import backup<input type="file" id="importFile" accept="application/json"></label><button class="quiet" id="settingsBtn">Movie database settings</button></footer>
+</main>
+<dialog id="movieDialog"><form method="dialog" id="movieForm"><div class="dialogHead"><div><p class="eyebrow">ADD TO YOUR COLLECTION</p><h2 id="dialogTitle">Log a movie</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div>
+<label>Movie title<input id="title" required placeholder="Start typing a movie title…" autocomplete="off"></label><div id="matches" class="matches"></div>
+<div class="two"><label>Watch date<input type="date" id="date" required></label><label>Corey's rating <span class="hint">1–10</span><input type="number" id="mine" min="1" max="10" step=".5" value="8" required></label></div>
+<label>Kendra's rating <span class="hint">1–10</span><input type="number" id="margot" min="1" max="10" step=".5" value="8" required></label>
+<details><summary>Optional reviews</summary><label>Corey's review<textarea id="myReview" rows="2"></textarea></label><label>Kendra's review<textarea id="margotReview" rows="2"></textarea></label></details>
+<p class="hint" id="lookupHint">Movie details and poster will be filled in when you select a database match. You can also save without a match.</p>
+<div class="actions"><button type="button" class="secondary" id="cancelAdd">Cancel</button><button class="primary" id="saveMovie">Save movie</button></div>
+</form></dialog>
+<dialog id="detailDialog"><div id="detailContent"></div></dialog>
+<dialog id="settingsDialog"><form method="dialog"><div class="dialogHead"><div><p class="eyebrow">OPTIONAL METADATA</p><h2>Movie database</h2></div><button class="close" value="cancel">×</button></div><p class="hint">TMDB can automatically supply posters, release years, genres and descriptions. Create a free TMDB API read-access token, then paste it here. The token stays on this device.</p><label>TMDB API read access token<input id="tmdbToken" type="password" placeholder="Paste token"></label><div class="actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="saveSettings">Save settings</button></div></form></dialog>
+<script src="app.js"></script>
+</body></html>
