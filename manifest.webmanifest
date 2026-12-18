@@ -1,0 +1,9 @@
+{
+  "name": "The Screening Room — Movie Rankings",
+  "short_name": "Movie Rankings",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3efe8",
+  "theme_color": "#211d1a",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
